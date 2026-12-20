@@ -37,6 +37,7 @@ dependencies = [
     "tornado>=6.6.1",
     "pillow>=13.0.0",
     "virtualenv>=21.14.2",
+    "filelock>=4.3.0",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
