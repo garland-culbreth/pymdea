@@ -64,3 +64,8 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["D104"]
 "tests/*.py" = ["S101"]
+
+[dependency-groups]
+dev = [
+    "ty>=1.5.0",
+]
