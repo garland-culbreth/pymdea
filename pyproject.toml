@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pymdea"
-version = "0.5.5"
+version = "0.6.0"
 description = "Modified diffusion entropy analysis; a temporal complexity analysis method"
 authors = [
   {name = "Garland Culbreth", email = "culbreth.garland@gmail.com"},
@@ -64,3 +64,8 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["D104"]
 "tests/*.py" = ["S101"]
+
+[dependency-groups]
+dev = [
+    "ty>=1.5.0",
+]

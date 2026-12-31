@@ -32,10 +32,10 @@ def _power_log(x: float, a: float, b: float) -> float:
 class DeaLoader:
     """Load data for a diffusion entropy analysis."""
 
-    def __init__(self: Self) -> Self:
+    def __init__(self: Self) -> None:
         """Load data for a diffusion entropy analysis."""
 
-    def make_sample_data(self: Self, length: int = 100000, seed: int = 1) -> np.ndarray:
+    def make_sample_data(self: Self, length: int = 100000, seed: int = 1) -> None:
         """Generate an array of sample data.
 
         Parameters
@@ -56,7 +56,6 @@ class DeaLoader:
         random_walk[0] = 0  # always start from 0
         self.seed = seed
         self.data = random_walk
-        return self
 
     def make_diffusion_process(
         self: Self,
@@ -102,7 +101,7 @@ class DeaLoader:
             self.data = process.sample(length)
         return self
 
-    def read_data_file(self: Self, filepath: str, column_name: str) -> pl.DataFrame:
+    def read_data_file(self: Self, filepath: str | Path, column_name: str) -> None:
         """Read input data from file.
 
         Parameters
@@ -134,8 +133,7 @@ class DeaLoader:
             msg = f"filetype must be one of: {supported_types}."
             raise ValueError(msg)
         if filepath.suffix == ".csv":
-            self.data = pl.scan_csv(filepath).select(column_name).to_numpy()
-        return self
+            self.data = pl.scan_csv(filepath).select(column_name).collect().to_numpy()
 
 
 class DeaEngine:
@@ -148,7 +146,7 @@ class DeaEngine:
         | Literal["fd", "doane", "scott", "stone", "rice", "sturges"] = "doane",
         windows: int = 250,
         window_stop: float = 0.25,
-    ) -> Self:
+    ) -> None:
         """Run diffusion entropy analysis.
 
         Parameters
@@ -317,7 +315,7 @@ class DeaEngine:
         self.mu3 = 2 - self.delta
         return self
 
-    def print_result(self: Self) -> str:
+    def print_result(self: Self) -> None:
         """Print out result of analysis."""
         self.result = Table(box=box.SIMPLE)
         self.result.add_column("δ")
@@ -332,7 +330,6 @@ class DeaEngine:
         )
         console = Console()
         console.print(self.result)
-        return self
 
     def analyze_with_stripes(
         self: Self,
@@ -340,7 +337,7 @@ class DeaEngine:
         fit_stop: float,
         fit_method: Literal["siegel", "theilsen", "ls"] = "siegel",
         stripes: int = 20,
-    ) -> Self:
+    ) -> None:
         """Run a modified diffusion entropy analysis.
 
         Parameters
@@ -397,7 +394,7 @@ class DeaEngine:
         fit_start: float,
         fit_stop: float,
         fit_method: Literal["siegel", "theilsen", "ls"] = "siegel",
-    ) -> Self:
+    ) -> None:
         """Run a regular diffusion entropy analysis.
 
         Parameters

@@ -16,7 +16,7 @@ class DeaPlotter:
         self: Self,
         model: DeaEngine,
         theme: str | None = None,
-    ) -> Self:
+    ) -> None:
         """Plot DEA results.
 
         Parameters
