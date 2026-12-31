@@ -133,7 +133,7 @@ class DeaLoader:
             msg = f"filetype must be one of: {supported_types}."
             raise ValueError(msg)
         if filepath.suffix == ".csv":
-            self.data = pl.scan_csv(filepath).select(column_name).to_numpy()
+            self.data = pl.scan_csv(filepath).select(column_name).collect().to_numpy()
 
 
 class DeaEngine:
