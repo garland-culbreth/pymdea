@@ -176,6 +176,12 @@ class DeaEngine:
             handlers=[RichHandler(console=console)],
         )
         self.log = logging.getLogger("rich")
+        if type(windows) is not int:
+            msg = f"Parameter 'windows' must be an integer: {windows}"
+            raise TypeError(msg)
+        if windows <= 1:
+            msg = f"Parameter 'windows' must be greater than one: {windows}"
+            raise ValueError(msg)
         if window_stop <= 0 or window_stop > 1:
             msg = f"Parameter 'window_stop' must be in (0, 1], got: {window_stop}"
             raise ValueError(msg)

@@ -41,6 +41,17 @@ class TestEngine:
         assert np.isfinite(mu_attr), f"{mu_name} is non-finite."
         assert mu_attr > 0, f"{mu_name} is negative."
 
+    def test_windows_too_small(self: Self) -> None:
+        """Test that exception is raised if windows is too small."""
+        dea_loader = DeaLoader()
+        dea_loader.make_sample_data(1000)
+        too_small = -1
+        expect_msg = re.escape(
+            f"Parameter 'windows' must be greater than one: {too_small}",
+        )
+        with pytest.raises(ValueError, match=expect_msg):
+            _ = DeaEngine(dea_loader, windows=too_small)
+
     def test_window_stop_too_large(self: Self) -> None:
         """Test that exception is raised if window_stop is too large."""
         dea_loader = DeaLoader()
