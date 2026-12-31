@@ -34,6 +34,13 @@ class TestLoader:
 class TestEngine:
     """Tests for the DeaEngine."""
 
+    @staticmethod
+    def _check_mu(dea_engine: DeaEngine, mu_attr: float, mu_name: str) -> None:
+        assert hasattr(dea_engine, mu_name), f"{mu_name} is missing"
+        assert isinstance(mu_attr, float), f"{mu_name} is not a float."
+        assert np.isfinite(mu_attr), f"{mu_name} is non-finite."
+        assert mu_attr > 0, f"{mu_name} is negative."
+
     def test_window_stop_too_large(self: Self) -> None:
         """Test that exception is raised if window_stop is too large."""
         dea_loader = DeaLoader()
@@ -61,7 +68,10 @@ class TestEngine:
         dea_loader = DeaLoader()
         dea_loader.make_sample_data(1000)
         dea_engine = DeaEngine(dea_loader)
-        dea_engine.analyze_with_stripes(fit_start=0.1, fit_stop=0.9)
+        dea_engine.number_of_stripes = 6
+        dea_engine.fit_start = 0.2
+        dea_engine.fit_stop = 0.8
+        dea_engine._apply_stripes()
         assert hasattr(dea_engine, "series"), "Series is missing."
         assert isinstance(
             dea_engine.series,
@@ -79,7 +89,11 @@ class TestEngine:
         dea_loader = DeaLoader()
         dea_loader.make_sample_data(1000)
         dea_engine = DeaEngine(dea_loader)
-        dea_engine.analyze_with_stripes(fit_start=0.1, fit_stop=0.9)
+        dea_engine.number_of_stripes = 6
+        dea_engine.fit_start = 0.2
+        dea_engine.fit_stop = 0.8
+        dea_engine._apply_stripes()
+        dea_engine._get_events()
         assert hasattr(dea_engine, "events"), "Events is missing."
         assert isinstance(
             dea_engine.events,
@@ -101,7 +115,12 @@ class TestEngine:
         dea_loader = DeaLoader()
         dea_loader.make_sample_data(1000)
         dea_engine = DeaEngine(dea_loader)
-        dea_engine.analyze_with_stripes(fit_start=0.1, fit_stop=0.9)
+        dea_engine.number_of_stripes = 6
+        dea_engine.fit_start = 0.2
+        dea_engine.fit_stop = 0.8
+        dea_engine._apply_stripes()
+        dea_engine._get_events()
+        dea_engine._make_trajectory()
         assert hasattr(dea_engine, "trajectory"), "Trajectory is missing."
         assert isinstance(
             dea_engine.trajectory,
@@ -119,7 +138,13 @@ class TestEngine:
         dea_loader = DeaLoader()
         dea_loader.make_sample_data(1000)
         dea_engine = DeaEngine(dea_loader)
-        dea_engine.analyze_with_stripes(fit_start=0.1, fit_stop=0.9)
+        dea_engine.number_of_stripes = 6
+        dea_engine.fit_start = 0.2
+        dea_engine.fit_stop = 0.8
+        dea_engine._apply_stripes()
+        dea_engine._get_events()
+        dea_engine._make_trajectory()
+        dea_engine._calculate_entropy()
         assert hasattr(dea_engine, "window_lengths"), "Window lengths are missing."
         assert hasattr(dea_engine, "entropies"), "Entropies are missing."
         assert isinstance(
@@ -145,7 +170,15 @@ class TestEngine:
         dea_loader = DeaLoader()
         dea_loader.make_sample_data(1000)
         dea_engine = DeaEngine(dea_loader)
-        dea_engine.analyze_with_stripes(fit_start=0.1, fit_stop=0.9)
+        dea_engine.number_of_stripes = 6
+        dea_engine.fit_start = 0.2
+        dea_engine.fit_stop = 0.8
+        dea_engine.fit_method = "siegel"
+        dea_engine._apply_stripes()
+        dea_engine._get_events()
+        dea_engine._make_trajectory()
+        dea_engine._calculate_entropy()
+        dea_engine._calculate_scaling()
         assert hasattr(dea_engine, "length_slice"), "Length slice is missing."
         assert hasattr(dea_engine, "fit_coefficients"), "Fit coefficients are missing."
         assert hasattr(dea_engine, "delta"), "Delta is missing."
@@ -168,15 +201,19 @@ class TestEngine:
         dea_loader = DeaLoader()
         dea_loader.make_sample_data(1000)
         dea_engine = DeaEngine(dea_loader)
-        dea_engine.analyze_with_stripes(fit_start=0.1, fit_stop=0.9)
-        assert hasattr(dea_engine, "mu1"), "mu1 is missing"
-        assert hasattr(dea_engine, "mu2"), "mu2 is missing"
-        assert isinstance(dea_engine.mu1, float), "mu1 is not a float."
-        assert isinstance(dea_engine.mu2, float), "mu2 is not a float."
-        assert np.isfinite(dea_engine.mu1), "mu1 is non-finite."
-        assert np.isfinite(dea_engine.mu1), "mu1 is non-finite."
-        assert dea_engine.mu1 > 0, "mu1 is negative."
-        assert dea_engine.mu2 > 0, "mu2 is negative."
+        dea_engine.number_of_stripes = 6
+        dea_engine.fit_start = 0.2
+        dea_engine.fit_stop = 0.8
+        dea_engine.fit_method = "siegel"
+        dea_engine._apply_stripes()
+        dea_engine._get_events()
+        dea_engine._make_trajectory()
+        dea_engine._calculate_entropy()
+        dea_engine._calculate_scaling()
+        dea_engine._calculate_mu()
+        self._check_mu(dea_engine, dea_engine.mu1, "mu1")
+        self._check_mu(dea_engine, dea_engine.mu2, "mu2")
+        self._check_mu(dea_engine, dea_engine.mu3, "mu3")
 
 
 if __name__ == "__main__":
