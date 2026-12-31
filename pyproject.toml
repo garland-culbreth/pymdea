@@ -1,71 +1,69 @@
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-
 [project]
 name = "pymdea"
 version = "0.6.0"
 description = "Modified diffusion entropy analysis; a temporal complexity analysis method"
 authors = [
-  {name = "Garland Culbreth", email = "culbreth.garland@gmail.com"},
-  {name = "Jacob Baxley"},
-  {name = "David Lambert"},
+  { name = "Garland Culbreth", email = "culbreth.garland@gmail.com" },
+  { name = "Jacob Baxley" },
+  { name = "David Lambert" },
 ]
 maintainers = [
-  {name = "Garland Culbreth", email = "culbreth.garland@gmail.com"},
+  { name = "Garland Culbreth", email = "culbreth.garland@gmail.com" },
 ]
 readme = "README.md"
-license = {file = "LICENSE"}
+license = { file = "LICENSE" }
 requires-python = ">=3.11"
 dependencies = [
-    "pathlib>=1.0.1",
-    "pytest>=8.3.2",
-    "numpy>=1.19.0",
-    "stochastic>=0.6.0",
-    "polars>=1.5.0",
-    "matplotlib>=3.9.2",
-    "seaborn>=0.13.2",
-    "scipy>=1.14.1",
-    "ipykernel>=6.29.5",
-    "pandas>2.2.2",
-    "rich>=13.9.4",
-    "ipywidgets>=8.1.5",
-    "pre-commit>=4.1.0",
-    "zensical>=0.0.11",
-    "mkdocstrings-python>=2.0.1",
-    "ruff>=0.16.0",
-    "tornado>=6.6.1",
-    "pillow>=13.0.0",
-    "virtualenv>=21.14.2",
-    "filelock>=4.3.0",
+  "filelock>=4.3.0",
+  "ipykernel>=6.29.5",
+  "ipywidgets>=8.1.5",
+  "matplotlib>=3.9.2",
+  "mkdocstrings-python>=2.0.1",
+  "numpy>=1.19.0",
+  "pandas>2.2.2",
+  "pathlib>=1.0.1",
+  "pillow>=13.0.0",
+  "polars>=1.5.0",
+  "pre-commit>=4.1.0",
+  "pytest>=8.3.2",
+  "rich>=13.9.4",
+  "ruff>=0.16.0",
+  "scipy>=1.14.1",
+  "seaborn>=0.13.2",
+  "stochastic>=0.6.0",
+  "tornado>=6.6.1",
+  "virtualenv>=21.14.2",
+  "zensical>=0.0.11",
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "License :: OSI Approved :: MIT License",
-    "Intended Audience :: Science/Research",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Topic :: Scientific/Engineering :: Information Analysis",
-    "Topic :: Scientific/Engineering :: Physics",
-    "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Scientific/Engineering :: Physics",
 ]
 
 [project.urls]
 Documentation = "https://garland-culbreth.github.io/pymdea"
-Repository = "https://github.com/garland-culbreth/pymdea"
 Issues = "https://github.com/garland-culbreth/pymdea/issues"
-
-[tool.ruff.lint]
-select = ["ALL"]
-ignore = [
-    "CPY001"
-]
-
-[tool.ruff.lint.per-file-ignores]
-"__init__.py" = ["D104"]
-"tests/*.py" = ["S101"]
+Repository = "https://github.com/garland-culbreth/pymdea"
 
 [dependency-groups]
 dev = [
-    "ty>=1.5.0",
+  "ty>=1.5.0",
 ]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = ["CPY001"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["D104"]
+"tests/*.py" = ["S101", "SLF001"]
