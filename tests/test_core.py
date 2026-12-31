@@ -22,7 +22,7 @@ class TestLoader:
         assert isinstance(dea_loader.data, np.ndarray), "Data is not a numpy ndarray."
         assert np.all(np.isfinite(dea_loader.data)), "Data contains non-finite values."
 
-    def test_make_diffusion_process(self: Self) -> Self:
+    def test_make_diffusion_process(self: Self) -> None:
         """Test the make_diffusion_process method."""
         dea_loader = DeaLoader()
         dea_loader.make_diffusion_process()
@@ -61,7 +61,7 @@ class TestEngine:
         dea_loader = DeaLoader()
         dea_loader.make_sample_data(1000)
         dea_engine = DeaEngine(dea_loader)
-        dea_engine.analyze_with_stripes(fit_start=10, fit_stop=100)
+        dea_engine.analyze_with_stripes(fit_start=0.1, fit_stop=0.9)
         assert hasattr(dea_engine, "series"), "Series is missing."
         assert isinstance(
             dea_engine.series,
@@ -79,7 +79,7 @@ class TestEngine:
         dea_loader = DeaLoader()
         dea_loader.make_sample_data(1000)
         dea_engine = DeaEngine(dea_loader)
-        dea_engine.analyze_with_stripes(fit_start=10, fit_stop=100)
+        dea_engine.analyze_with_stripes(fit_start=0.1, fit_stop=0.9)
         assert hasattr(dea_engine, "events"), "Events is missing."
         assert isinstance(
             dea_engine.events,
@@ -101,7 +101,7 @@ class TestEngine:
         dea_loader = DeaLoader()
         dea_loader.make_sample_data(1000)
         dea_engine = DeaEngine(dea_loader)
-        dea_engine.analyze_with_stripes(fit_start=10, fit_stop=100)
+        dea_engine.analyze_with_stripes(fit_start=0.1, fit_stop=0.9)
         assert hasattr(dea_engine, "trajectory"), "Trajectory is missing."
         assert isinstance(
             dea_engine.trajectory,
@@ -119,7 +119,7 @@ class TestEngine:
         dea_loader = DeaLoader()
         dea_loader.make_sample_data(1000)
         dea_engine = DeaEngine(dea_loader)
-        dea_engine.analyze_with_stripes(fit_start=10, fit_stop=100)
+        dea_engine.analyze_with_stripes(fit_start=0.1, fit_stop=0.9)
         assert hasattr(dea_engine, "window_lengths"), "Window lengths are missing."
         assert hasattr(dea_engine, "entropies"), "Entropies are missing."
         assert isinstance(
@@ -187,5 +187,6 @@ if __name__ == "__main__":
     test_engine.test_apply_stripes()
     test_engine.test_get_events()
     test_engine.test_make_trajectory()
-    test_engine.test_get_entropy()
-    test_engine.test_get_scaling()
+    test_engine.test_calculate_entropy()
+    test_engine.test_calculate_scaling()
+    test_engine.test_calculate_mu()
