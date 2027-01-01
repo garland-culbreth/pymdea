@@ -32,13 +32,20 @@ class DeaPlotter:
             plt.style.use(style=theme)
         self.window_lengths = model.window_lengths
         self.entropies = model.entropies
+        self.fit_start_index = model.start_index
+        self.fit_stop_index = model.stop_index
         self.delta = model.fit_coefficients[0]
         self.y_intercept = model.fit_coefficients[1]
         self.mu1 = model.mu1
         self.mu2 = model.mu2
         self.mu3 = model.mu3
 
-    def s_vs_l(self: Self, fig_width: int = 5, fig_height: int = 3) -> None:
+    def s_vs_l(
+        self: Self,
+        fig_width: int = 5,
+        fig_height: int = 3,
+        fit_region_shading_alpha: float = 0.0,
+    ) -> None:
         """Plot the slope of entropy vs window length.
 
         Parameters
@@ -47,10 +54,19 @@ class DeaPlotter:
             Width, in inches, of the figure.
         fig_height : int, optional, default: 3
             Height, in inches, of the figure.
+        fit_region_shading_alpha : bool, optional, default False
+            Opacity of grey with which to shade the region over which
+            the linear fit was performed.
 
         """
         x_line = np.linspace(start=1, stop=np.max(self.window_lengths), num=3)
         fig, ax = plt.subplots(figsize=(fig_width, fig_height), layout="constrained")
+        ax.axvspan(
+            xmin=self.window_lengths[self.fit_start_index],
+            xmax=self.window_lengths[self.fit_stop_index],
+            color="#000000",
+            alpha=fit_region_shading_alpha,
+        )
         ax.plot(
             self.window_lengths,
             self.entropies,
@@ -69,7 +85,7 @@ class DeaPlotter:
         ax.set_xlabel("$\\ln(L)$")
         ax.set_ylabel("$S(L)$")
         ax.legend(loc="center left", bbox_to_anchor=(1.0, 0.5))
-        sns.despine(trim=True)
+        sns.despine()
         self.fig_s_vs_l = fig
 
     def mu_candidates(self: Self, fig_width: int = 5, fig_height: int = 3) -> None:
