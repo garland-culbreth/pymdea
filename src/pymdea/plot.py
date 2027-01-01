@@ -54,7 +54,7 @@ class DeaPlotter:
             Width, in inches, of the figure.
         fig_height : int, optional, default: 3
             Height, in inches, of the figure.
-        fit_region_shading_alpha : bool, optional, default False
+        fit_region_shading_alpha : float, optional, default 0.0
             Opacity of grey with which to shade the region over which
             the linear fit was performed.
 
