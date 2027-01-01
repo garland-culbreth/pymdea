@@ -176,6 +176,12 @@ class DeaEngine:
             handlers=[RichHandler(console=console)],
         )
         self.log = logging.getLogger("rich")
+        if type(windows) is not int:
+            msg = f"Parameter 'windows' must be an integer: {windows}"
+            raise TypeError(msg)
+        if windows <= 1:
+            msg = f"Parameter 'windows' must be greater than one: {windows}"
+            raise ValueError(msg)
         if window_stop <= 0 or window_stop > 1:
             msg = f"Parameter 'window_stop' must be in (0, 1], got: {window_stop}"
             raise ValueError(msg)
@@ -361,8 +367,16 @@ class DeaEngine:
         Raises
         ------
         ValueError
-            If n_stripes < 2. At least two stripes must be applied for
+            If stripes <= 1. At least two stripes must be applied for
             DEA to provide a meaningful result.
+        ValueError
+            If fit_start < 0 or fit_start > 1. Must be in range [0, 1]
+            to be a fraction of total number of windows.
+        ValueError
+            If fit_stop < 0 or fit_stop > 1. Must be in range [0, 1] to
+            be a fraction of total number of windows.
+        ValueError
+            If fit_stop < fit_start.
 
         Notes
         -----
@@ -374,8 +388,17 @@ class DeaEngine:
         https://arxiv.org/pdf/0706.1062.pdf.
 
         """
-        if stripes < 2:  # noqa: PLR2004
-            msg = "n_stripes must be greater than 1"
+        if stripes <= 1:
+            msg = "Parameter 'stripes' must be greater than 1"
+            raise ValueError(msg)
+        if fit_start < 0 or fit_start > 1:
+            msg = "Parameter 'fit_start' must be in range [0, 1]"
+            raise ValueError(msg)
+        if fit_stop < 0 or fit_stop > 1:
+            msg = "Parameter 'fit_stop' must be in range [0, 1]"
+            raise ValueError(msg)
+        if fit_stop <= fit_start:
+            msg = "Parameter 'fit_stop' must be greater than 'fit_start'"
             raise ValueError(msg)
         self.number_of_stripes = stripes
         self.fit_start = fit_start
@@ -412,6 +435,17 @@ class DeaEngine:
             Object containing the results and inputs of the diffusion
             entropy analysis.
 
+        Raises
+        ------
+        ValueError
+            If fit_start < 0 or fit_start > 1. Must be in range [0, 1]
+            to be a fraction of total number of windows.
+        ValueError
+            If fit_stop < 0 or fit_stop > 1. Must be in range [0, 1] to
+            be a fraction of total number of windows.
+        ValueError
+            If fit_stop < fit_start.
+
         Notes
         -----
         Prefer the siegel or theilsen methods. Least squares linear
@@ -422,6 +456,15 @@ class DeaEngine:
         https://arxiv.org/pdf/0706.1062.pdf.
 
         """
+        if fit_start < 0 or fit_start > 1:
+            msg = "Parameter 'fit_start' must be in range [0, 1]"
+            raise ValueError(msg)
+        if fit_stop < 0 or fit_stop > 1:
+            msg = "Parameter 'fit_stop' must be in range [0, 1]"
+            raise ValueError(msg)
+        if fit_stop <= fit_start:
+            msg = "Parameter 'fit_stop' must be greater than 'fit_start'"
+            raise ValueError(msg)
         self.trajectory = self.data
         self.fit_start = fit_start
         self.fit_stop = fit_stop
