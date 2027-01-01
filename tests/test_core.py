@@ -226,6 +226,104 @@ class TestEngine:
         self._check_mu(dea_engine, dea_engine.mu2, "mu2")
         self._check_mu(dea_engine, dea_engine.mu3, "mu3")
 
+    def test_stripes_too_small(self: Self) -> None:
+        """Test that exception is raised if stripes is too small."""
+        dea_loader = DeaLoader()
+        dea_loader.make_sample_data(1000)
+        dea_engine = DeaEngine(dea_loader)
+        expect_msg = re.escape("Parameter 'stripes' must be greater than 1")
+        with pytest.raises(ValueError, match=expect_msg):
+            dea_engine.analyze_with_stripes(
+                stripes=1,
+                fit_start=0.1,
+                fit_stop=0.9,
+            )
+
+    def test_fit_start_too_small(self: Self) -> None:
+        """Test that exception is raised if fit_start is too small."""
+        dea_loader = DeaLoader()
+        dea_loader.make_sample_data(1000)
+        dea_engine = DeaEngine(dea_loader)
+        expect_msg = re.escape("Parameter 'fit_start' must be in range [0, 1]")
+        with pytest.raises(ValueError, match=expect_msg):
+            dea_engine.analyze_with_stripes(
+                fit_start=-0.1,
+                fit_stop=0.9,
+            )
+        with pytest.raises(ValueError, match=expect_msg):
+            dea_engine.analyze_without_stripes(
+                fit_start=-0.1,
+                fit_stop=0.9,
+            )
+
+    def test_fit_start_too_large(self: Self) -> None:
+        """Test that exception is raised if fit_start is too large."""
+        dea_loader = DeaLoader()
+        dea_loader.make_sample_data(1000)
+        dea_engine = DeaEngine(dea_loader)
+        expect_msg = re.escape("Parameter 'fit_start' must be in range [0, 1]")
+        with pytest.raises(ValueError, match=expect_msg):
+            dea_engine.analyze_with_stripes(
+                fit_start=1.1,
+                fit_stop=0.9,
+            )
+        with pytest.raises(ValueError, match=expect_msg):
+            dea_engine.analyze_without_stripes(
+                fit_start=1.1,
+                fit_stop=0.9,
+            )
+
+    def test_fit_stop_too_small(self: Self) -> None:
+        """Test that exception is raised if fit_stop is too small."""
+        dea_loader = DeaLoader()
+        dea_loader.make_sample_data(1000)
+        dea_engine = DeaEngine(dea_loader)
+        expect_msg = re.escape("Parameter 'fit_stop' must be in range [0, 1]")
+        with pytest.raises(ValueError, match=expect_msg):
+            dea_engine.analyze_with_stripes(
+                fit_start=0.1,
+                fit_stop=-0.1,
+            )
+        with pytest.raises(ValueError, match=expect_msg):
+            dea_engine.analyze_without_stripes(
+                fit_start=0.1,
+                fit_stop=-0.1,
+            )
+
+    def test_fit_stop_too_large(self: Self) -> None:
+        """Test that exception is raised if fit_stop is too large."""
+        dea_loader = DeaLoader()
+        dea_loader.make_sample_data(1000)
+        dea_engine = DeaEngine(dea_loader)
+        expect_msg = re.escape("Parameter 'fit_stop' must be in range [0, 1]")
+        with pytest.raises(ValueError, match=expect_msg):
+            dea_engine.analyze_with_stripes(
+                fit_start=0.1,
+                fit_stop=1.1,
+            )
+        with pytest.raises(ValueError, match=expect_msg):
+            dea_engine.analyze_without_stripes(
+                fit_start=0.1,
+                fit_stop=1.1,
+            )
+
+    def test_fit_start_less_than_fit_stop(self: Self) -> None:
+        """Test that exception is raised if fit_stop is too large."""
+        dea_loader = DeaLoader()
+        dea_loader.make_sample_data(1000)
+        dea_engine = DeaEngine(dea_loader)
+        expect_msg = re.escape("Parameter 'fit_stop' must be greater than 'fit_start'")
+        with pytest.raises(ValueError, match=expect_msg):
+            dea_engine.analyze_with_stripes(
+                fit_start=0.6,
+                fit_stop=0.4,
+            )
+        with pytest.raises(ValueError, match=expect_msg):
+            dea_engine.analyze_without_stripes(
+                fit_start=0.6,
+                fit_stop=0.4,
+            )
+
 
 if __name__ == "__main__":
     test_loader = TestLoader()
