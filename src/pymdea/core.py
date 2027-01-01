@@ -291,6 +291,8 @@ class DeaEngine:
             coefficients = stats.theilslopes(s_slice, np.log(length_slice))
         if self.fit_method == "siegel":
             coefficients = stats.siegelslopes(s_slice, np.log(length_slice))
+        self.start_index = start_index
+        self.stop_index = stop_index
         self.length_slice = length_slice
         self.fit_coefficients = coefficients
         self.delta = coefficients[0]
